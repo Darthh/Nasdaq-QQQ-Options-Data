@@ -23,7 +23,7 @@ The data was collected up to 9 December 2026. **Every dataset is cut into one fi
 | `qqq/yahoo-m1/YYYY/` | `qqq_1m_yahoo_YYYY-MM.parquet`: real QQQ one-minute bars, pre-market to after-hours | Nov – Dec 2026 (13 Nov – 8 Dec) | Yahoo Finance (served for 30 days only) | Yahoo's terms |
 | `qqq/daily/YYYY/` | `qqq_daily_YYYY-MM.csv`: QQQ close, VXN, NAS100 close and their ratio per day | Dec 2018 – Dec 2026 | Yahoo Finance + the NAS100 series | Yahoo's terms |
 | `qqq/vol_profile.json`, `qqq/sources.json` | Intraday volatility profile and data-coverage log | | OptionsBacktests | |
-| `qqq-options/dubach-eod/chains/YYYY/` | `qqq_options_YYYY-MM.parquet`: QQQ end-of-day option chains (4 PM snapshot, bid/ask/size, IV, greeks, all expiries). OptionsBacktests used 2024–2025; 2022–2023 come from the same mirror. | Jan 2022 – Dec 2025 (to the 15th) | Philipp Dubach's dataset, via the [anahatsingh-ui](https://github.com/anahatsingh-ui/options-dataset-hist) mirror | MIT (`LICENSE` in `dubach-eod/`) |
+| `qqq-options/dubach-eod/chains/YYYY/` | `qqq_options_YYYY-MM.parquet`: QQQ end-of-day option chains (4 PM snapshot, bid/ask/size, IV, greeks, all expiries). OptionsBacktests used 2024–2025; 2018–2023 come from the same mirror. The source lacks one session in each of 2018–2021: 6 Nov 2018, 3 Sep 2019, 23 Jun 2020 and 4 Nov 2021. | Jan 2018 – Dec 2025 (to the 15th) | Philipp Dubach's dataset, via the [anahatsingh-ui](https://github.com/anahatsingh-ui/options-dataset-hist) mirror | MIT (`LICENSE` in `dubach-eod/`) |
 | `qqq-options/dubach-eod/underlying/YYYY/` | `qqq_underlying_YYYY-MM.parquet`: QQQ daily prices from the same dataset | Nov 1999 – Dec 2025 | as above | MIT |
 | `qqq-options/yahoo-chains/YYYY/MM/DD/` | Yahoo's full QQQ option chain saved after each close: one folder per run date, one CSV per expiry, named by expiry date (229 days) | Jan – Dec 2026 (18 Jan – 9 Dec) | [oceanyang2024/qqq-option](https://github.com/oceanyang2024/qqq-option) | MIT (`LICENSE` in the folder) |
 | `qqq-options/opra-0dte/YYYY/` | `opra_0dte_YYYY-MM.csv`: real OPRA 0DTE QQQ **call** asks at 10:00–14:45, used to calibrate the option model. Its `exit_bid` column is not at the close. | Nov 2025 – Jun 2026 (96 sessions) | [aymanokoji/0DTE_QQQ_OPTIONS](https://github.com/aymanokoji/0DTE_QQQ_OPTIONS), built from Databento OPRA | none published (see [below](#about-the-opra-file)) |
@@ -70,7 +70,7 @@ The `qqq-options/opra-0dte/` files are `data/0dte_real_opra_v6_grid.csv` from [a
 
 ## Sources and credits
 
-- **Philipp D. Dubach** ([philippdubach](https://github.com/philippdubach)): *Historic Options Dataset: SPY, IWM, and QQQ Options 2008–2025*, MIT. The QQQ 2022 to 2025 end-of-day chains and QQQ daily prices.
+- **Philipp D. Dubach** ([philippdubach](https://github.com/philippdubach)): *Historic Options Dataset: SPY, IWM, and QQQ Options 2008–2025*, MIT. The QQQ 2018 to 2025 end-of-day chains and QQQ daily prices.
 - **anahatsingh-ui** ([anahatsingh-ui/options-dataset-hist](https://github.com/anahatsingh-ui/options-dataset-hist)): the preservation mirror of Dubach's dataset after the original went offline; the files here came from it.
 - **oceanyang2024** ([oceanyang2024/qqq-option](https://github.com/oceanyang2024/qqq-option)), MIT: a GitHub Action that saves Yahoo's QQQ option chain after every close in 2026.
 - **aymanokoji** ([aymanokoji/0DTE_QQQ_OPTIONS](https://github.com/aymanokoji/0DTE_QQQ_OPTIONS)): the OPRA 0DTE grid used for calibration (no licence published; see [About the OPRA file](#about-the-opra-file)).
