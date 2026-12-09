@@ -79,7 +79,7 @@ m1("qqq/qqq-m1", "qqq_m1_*.parquet", OB / "qqq_m1.pkl")
 m1("qqq/yahoo-m1", "qqq_1m_yahoo_*.parquet", OB / "raw" / "qqq_1m_yahoo.pkl")
 csv("qqq/daily", "qqq_daily_*.csv", OB / "daily.csv")
 csv("qqq-options/opra-0dte", "opra_0dte_*.csv", OB / "raw" / "opra-0dte" / "0dte_real_opra_v6_grid.csv")
-for year in ("2024", "2025"):
+for year in sorted(p.name for p in (HERE / "qqq-options/dubach-eod/chains").iterdir()):
     table("qqq-options/dubach-eod/chains", f"qqq_options_{year}-*.parquet", OB / "raw" / "dubach-qqq" / f"options_{year}.parquet")
 table("qqq-options/dubach-eod/underlying", "qqq_underlying_*.parquet", OB / "raw" / "dubach-qqq" / "underlying_prices.parquet")
 shutil.copytree(HERE / "qqq-options/yahoo-chains", OB / "raw" / "oceanyang-qqq-option" / "data", dirs_exist_ok=True,
